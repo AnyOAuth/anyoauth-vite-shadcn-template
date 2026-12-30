@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { startLogin } from '@anyoauth/client';
 import { CircleAlert, ExternalLink, KeyRound, ShieldCheck, Users } from 'lucide-react';
 
@@ -78,26 +78,32 @@ export function LoginScreen() {
   }
 
   return (
-    <div className="relative flex min-h-svh flex-col overflow-hidden bg-background">
-      <div
-        aria-hidden="true"
-        className="bg-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black_15%,transparent_70%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-48 left-1/2 h-[440px] w-[760px] -translate-x-1/2 rounded-full bg-foreground/[0.05] blur-3xl"
-      />
+    <div className="relative isolate flex min-h-svh flex-col overflow-hidden bg-background">
+      <div className="anyoauth-bg" aria-hidden="true" />
 
       <header className="relative z-10 mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-6">
-        <Link to="/" className="rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
+        <a
+          href="https://anyoauth.com"
+          target="_blank"
+          rel="noreferrer"
+          className="rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        >
           <BrandLockup subtitle="Starter" />
-        </Link>
-        <Button variant="ghost" size="sm" asChild>
-          <a href="https://anyoauth.com/docs/" target="_blank" rel="noreferrer">
-            Docs
-            <ExternalLink />
-          </a>
-        </Button>
+        </a>
+        <div className="flex items-center gap-2">
+          <Button variant="outline" size="sm" asChild>
+            <a href="https://anyoauth.com" target="_blank" rel="noreferrer">
+              AnyOAuth
+              <ExternalLink />
+            </a>
+          </Button>
+          <Button size="sm" asChild>
+            <a href="https://anyoauth.com/docs/" target="_blank" rel="noreferrer">
+              Docs
+              <ExternalLink />
+            </a>
+          </Button>
+        </div>
       </header>
 
       <main className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 items-center gap-12 px-6 py-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16 lg:py-14">
@@ -191,7 +197,9 @@ export function LoginScreen() {
 
           <p className="mt-4 flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
             <BrandMark className="size-4 rounded-[5px]" />
-            Powered by AnyOAuth managed auth
+            <a href="https://anyoauth.com" target="_blank" rel="noreferrer" className="font-medium text-foreground underline-offset-4 hover:underline">
+              Powered by AnyOAuth managed auth
+            </a>
           </p>
         </section>
       </main>
@@ -200,6 +208,14 @@ export function LoginScreen() {
         <span>AnyOAuth Vite + shadcn/ui template.</span>
         <span aria-hidden="true">·</span>
         <span>Worker API on Hono, data on Cloudflare D1.</span>
+        <span aria-hidden="true">·</span>
+        <a href="https://anyoauth.com" target="_blank" rel="noreferrer" className="font-medium text-foreground underline-offset-4 hover:underline">
+          anyoauth.com
+        </a>
+        <span aria-hidden="true">·</span>
+        <a href="https://anyoauth.com/docs/" target="_blank" rel="noreferrer" className="font-medium text-foreground underline-offset-4 hover:underline">
+          AnyOAuth docs
+        </a>
       </footer>
     </div>
   );

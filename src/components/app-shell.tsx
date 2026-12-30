@@ -80,7 +80,8 @@ export function AppShell() {
   }
 
   return (
-    <div className="min-h-svh bg-background lg:grid lg:grid-cols-[272px_minmax(0,1fr)]">
+    <div className="relative isolate min-h-svh bg-background lg:grid lg:grid-cols-[272px_minmax(0,1fr)]">
+      <div className="anyoauth-bg" aria-hidden="true" />
       {mobileOpen ? (
         <div
           className="fixed inset-0 z-40 bg-black/50 backdrop-blur-xs lg:hidden"
@@ -108,6 +109,20 @@ export function AppShell() {
             onClick={() => setMobileOpen(false)}
           >
             <X />
+          </Button>
+        </div>
+
+        <div className="flex gap-2 px-3 pb-2">
+          <Button size="sm" className="flex-1" asChild>
+            <a href="https://anyoauth.com" target="_blank" rel="noreferrer">
+              AnyOAuth
+              <ExternalLink />
+            </a>
+          </Button>
+          <Button variant="outline" size="sm" className="flex-1" asChild>
+            <a href="https://anyoauth.com/docs/" target="_blank" rel="noreferrer">
+              Docs
+            </a>
           </Button>
         </div>
 
@@ -163,7 +178,7 @@ export function AppShell() {
         </div>
       </aside>
 
-      <div className="flex min-h-svh min-w-0 flex-col">
+      <div className="relative z-10 flex min-h-svh min-w-0 flex-col">
         <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-2 border-b bg-background/85 px-4 backdrop-blur-md supports-[backdrop-filter]:bg-background/70 sm:gap-3 sm:px-6 lg:px-8">
           <Button
             variant="ghost"
@@ -178,6 +193,20 @@ export function AppShell() {
           <div className="min-w-0 flex-1">
             <p className="text-[11px] font-medium tracking-[0.14em] text-muted-foreground uppercase">Workspace</p>
             <p className="truncate text-sm font-semibold leading-tight">{title}</p>
+          </div>
+
+          <div className="hidden items-center gap-1.5 sm:flex">
+            <Button variant="outline" size="sm" asChild>
+              <a href="https://anyoauth.com" target="_blank" rel="noreferrer">
+                AnyOAuth
+                <ExternalLink />
+              </a>
+            </Button>
+            <Button size="sm" asChild>
+              <a href="https://anyoauth.com/docs/" target="_blank" rel="noreferrer">
+                Docs
+              </a>
+            </Button>
           </div>
 
           <ThemeToggle />
