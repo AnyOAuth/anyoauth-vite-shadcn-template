@@ -14,7 +14,7 @@
     "enabled": true
   },
   "routes": [
-    { "pattern": "vite-shadcn.anyoauth.com", "custom_domain": true }
+    { "pattern": "vite-demo.anyoauth.com", "custom_domain": true }
   ],
   "d1_databases": [
     {
@@ -25,6 +25,6 @@
     }
   ],
   "vars": {
-    "APP_ORIGIN": "https://vite-shadcn.anyoauth.com"
+    "APP_ORIGIN": "https://vite-demo.anyoauth.com"
   }
 }

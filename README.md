@@ -1,7 +1,7 @@
 # AnyOAuth Vite + shadcn/ui template
 
 Repository: <https://github.com/AnyOAuth/anyoauth-vite-shadcn-template>
-Hosted demo: <https://vite-shadcn.anyoauth.com>
+Hosted demo: <https://vite-demo.anyoauth.com>
 
 A full-stack starter with a **Vite + React 19 + TypeScript + Tailwind CSS v4 + shadcn/ui** frontend and a
 **Hono** backend running in the same **Cloudflare Worker**. Login is handled by **AnyOAuth** managed auth,
@@ -254,9 +254,9 @@ local development works even before `npm run db:init`; production should still a
    npm run deploy
    ```
 
-The hosted demo runs the same Worker on `https://vite-shadcn.anyoauth.com` (Worker
+The hosted demo runs the same Worker on `https://vite-demo.anyoauth.com` (Worker
 `anyoauth-vite-shadcn-demo`, D1 `anyoauth-vite-shadcn-demo`, AnyOAuth project `prj_vite_shadcn_demo`,
-callback `https://vite-shadcn.anyoauth.com/api/auth/callback`). Its deployment config is
+callback `https://vite-demo.anyoauth.com/api/auth/callback`). Its deployment config is
 `wrangler.demo.jsonc`: `npm run build && npx wrangler deploy --config wrangler.demo.jsonc`.
 
 `npm run preview` builds and serves the production bundle locally on `http://localhost:8787` with
