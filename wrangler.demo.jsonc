@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "anyoauth-vite-shadcn-demo",
+  "main": "server/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": {
+    "enabled": true
+  },
+  "routes": [
+    { "pattern": "vite-shadcn.anyoauth.com", "custom_domain": true }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "anyoauth-vite-shadcn-demo",
+      "database_id": "1d4c95f0-fe46-4c1b-8b90-5edf93d85da8",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "APP_ORIGIN": "https://vite-shadcn.anyoauth.com"
+  }
+}

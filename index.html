@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A Vite + React + shadcn/ui starter with AnyOAuth sign-in, a Hono API on Cloudflare Workers and D1."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <title>AnyOAuth Starter · Vite + shadcn/ui on Cloudflare Workers</title>
+    <script>
+      // Apply the saved theme before first paint so the page never flashes the wrong palette.
+      (function () {
+        try {
+          var stored = localStorage.getItem('anyoauth-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var dark = stored === 'dark' || ((!stored || stored === 'system') && prefersDark);
+          document.documentElement.classList.toggle('dark', dark);
+        } catch (error) {
+          /* localStorage can be unavailable in privacy modes; the default light theme applies. */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
