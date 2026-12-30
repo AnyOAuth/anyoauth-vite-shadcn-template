@@ -196,6 +196,13 @@
   animation: anyoauth-flow-bottom 30s ease-in-out infinite alternate;
 }
 
+/* The wave art is a light palette; tint it to deep navy/indigo for dark mode. */
+.dark .anyoauth-bg::before,
+.dark .anyoauth-bg::after {
+  opacity: 0.35;
+  filter: brightness(0.35) hue-rotate(210deg) saturate(1.4);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .anyoauth-bg::before,
   .anyoauth-bg::after {
